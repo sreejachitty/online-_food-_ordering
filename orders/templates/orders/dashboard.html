@@ -1,0 +1,72 @@
+{% extends "orders/base.html" %}
+{% block title %}Dashboard | Foodie{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+    <div>
+        <p class="script-title small">Customer Panel</p>
+        <h1>Hello, {{ user.username }}</h1>
+        <p class="muted">Manage orders, cart, delivery information, and recommended food.</p>
+    </div>
+    <a class="button primary" href="{% url 'menu' %}">Order Again</a>
+</section>
+
+<section class="dashboard-grid">
+    <article class="metric-card">
+        <span>Total Orders</span>
+        <strong>{{ user.orders.count }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Total Spent</span>
+        <strong>Rs {{ total_spent }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Cart Items</span>
+        <strong>{{ cart_count }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Cart Value</span>
+        <strong>Rs {{ cart_total }}</strong>
+    </article>
+</section>
+
+<section class="two-column">
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Recent Orders</h2>
+            <a href="{% url 'cart' %}">View Cart</a>
+        </div>
+        {% for order in orders %}
+            <a class="order-row" href="{% url 'order_detail' order.id %}">
+                <span>Order #{{ order.id }}</span>
+                <span>{{ order.get_status_display }}</span>
+                <strong>Rs {{ order.total }}</strong>
+            </a>
+        {% empty %}
+            <p class="muted">No orders yet. Your first meal is waiting.</p>
+        {% endfor %}
+    </div>
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Delivery Status</h2>
+        </div>
+        <div class="timeline">
+            <span class="active">Order placed</span>
+            <span class="active">Kitchen preparing</span>
+            <span>Out for delivery</span>
+            <span>Delivered</span>
+        </div>
+        <div class="section-heading spaced">
+            <h2>Recommended</h2>
+        </div>
+        {% for item in popular_items %}
+            <div class="mini-food">
+                <span class="mini-dot {{ item.category }}"></span>
+                <div>
+                    <strong>{{ item.name }}</strong>
+                    <p>Rs {{ item.price }} from {{ item.restaurant.name }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

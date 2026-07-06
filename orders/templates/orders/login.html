@@ -1,0 +1,16 @@
+{% extends "orders/base.html" %} {% block title %}Login | Foodie{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <form class="auth-card" method="post">
+    {% csrf_token %}
+    <p class="script-title small">Welcome back</p>
+    <h1>Login</h1>
+    {{ form.as_p }}
+    <button class="button primary full" type="submit">Login</button>
+    <p class="muted">
+      New customer? <a href="{% url 'register' %}">Create account</a>
+    </p>
+  </form>
+  <!--  -->
+</section>
+{% endblock %}

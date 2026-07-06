@@ -1,0 +1,109 @@
+{% extends "orders/base.html" %}
+{% block title %}Foodie | Restaurant Website{% endblock %}
+{% block content %}
+<section class="video-hero">
+    <div class="hero-shade"></div>
+    <div class="video-hero-content">
+        <p class="script-title">Traditional Foods</p>
+        <h1>Enjoy our delicious food experience</h1>
+        <p>Order online from Foodie, reserve your table, and explore fresh restaurant dishes prepared with rich traditional flavors.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'menu' %}">ORDER NOW</a>
+            <a class="button ghost dark" href="#book">BOOK A TABLE</a>
+        </div>
+    </div>
+    <div class="hero-dots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </div>
+</section>
+
+<section id="about" class="about-section">
+    <div class="about-image">
+        <span></span>
+    </div>
+    <div class="about-copy">
+        <p class="eyebrow">About Foodie</p>
+        <h2>Restaurant food ordering and delivery system</h2>
+        <p>Foodie is a Django restaurant web application with menu browsing, user login, add to cart, checkout, table booking, contact messages, order history, and admin management.</p>
+        <div class="about-stats">
+            <div><strong>{{ stats.restaurants }}</strong><span>Restaurants</span></div>
+            <div><strong>{{ stats.items }}</strong><span>Food items</span></div>
+            <div><strong>{{ stats.orders }}</strong><span>Orders</span></div>
+        </div>
+        <a class="button primary" href="{% url 'menu' %}">VIEW MENU</a>
+    </div>
+</section>
+
+<section id="services" class="dark-section">
+    <div class="section-heading centered">
+        <div>
+            <p class="script-title small">Services</p>
+            <h2>Fresh food, online order, table booking</h2>
+        </div>
+    </div>
+    <div class="service-grid">
+        <article class="service-card dark">
+            <span class="service-icon">01</span>
+            <h3>Online Ordering</h3>
+            <p>Customers can browse food, add items to cart, login, checkout, and view order details.</p>
+        </article>
+        <article class="service-card dark">
+            <span class="service-icon">02</span>
+            <h3>Table Booking</h3>
+            <p>Visitors can submit booking details. Admin can manage all reservations in Django admin.</p>
+        </article>
+        <article class="service-card dark">
+            <span class="service-icon">03</span>
+            <h3>Admin Backend</h3>
+            <p>Restaurants, food items, orders, contact messages, and bookings are managed from backend.</p>
+        </article>
+    </div>
+</section>
+
+<section class="menu-preview">
+    <div class="section-heading">
+        <div>
+            <p class="script-title small">Special Menu</p>
+            <h2>Popular dishes</h2>
+        </div>
+        <a href="{% url 'menu' %}">VIEW ALL</a>
+    </div>
+    <div class="food-grid">
+        {% for item in popular_items %}
+            {% include "orders/partials/menu_card.html" %}
+        {% empty %}
+            <p>No menu items yet. Run <code>python manage.py seed_data</code>.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="book" class="booking-section">
+    <div class="booking-copy">
+        <p class="script-title small">Reservation</p>
+        <h2>Book a table online</h2>
+        <p>Submit a table booking request. This is saved in the Django backend so the restaurant can view it from admin.</p>
+    </div>
+    <form class="restaurant-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="booking">
+        {{ booking_form.as_p }}
+        <button class="button primary full" type="submit">BOOK NOW</button>
+    </form>
+</section>
+
+<section id="contact" class="contact-section">
+    <div>
+        <p class="script-title small">Contact</p>
+        <h2>Send a message</h2>
+        <p>Contact messages are stored in the backend and visible in Django admin.</p>
+    </div>
+    <form class="restaurant-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="contact">
+        {{ contact_form.as_p }}
+        <button class="button primary full" type="submit">SEND MESSAGE</button>
+    </form>
+</section>
+{% endblock %}

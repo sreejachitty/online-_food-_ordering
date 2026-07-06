@@ -1,0 +1,18 @@
+{% extends "orders/base.html" %}
+{% block title %}Register | Foodie{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <form class="auth-card" method="post">
+        {% csrf_token %}
+        <p class="script-title small">Create account</p>
+        <h1>Register</h1>
+        {{ form.as_p }}
+        <button class="button primary full" type="submit">Create Account</button>
+        <p class="muted">Already registered? <a href="{% url 'login' %}">Login</a></p>
+    </form>
+    <div class="auth-side">
+        <h2>Fast ordering</h2>
+        <p>Save your delivery details, view recent orders, and reorder popular meals from your dashboard.</p>
+    </div>
+</section>
+{% endblock %}

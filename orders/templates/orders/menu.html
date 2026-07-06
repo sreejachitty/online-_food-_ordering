@@ -1,0 +1,24 @@
+{% extends "orders/base.html" %}
+{% block title %}Menu | Foodie{% endblock %}
+{% block content %}
+<section class="page-title">
+    <p class="script-title small">Food Menu</p>
+    <h1>Choose your next meal</h1>
+    <p class="muted">Filter by food category, add items to cart, and checkout after login.</p>
+</section>
+
+<section class="filters">
+    <a class="{% if not selected_category %}active{% endif %}" href="{% url 'menu' %}">All</a>
+    {% for value, label in categories %}
+        <a class="{% if selected_category == value %}active{% endif %}" href="?category={{ value }}">{{ label }}</a>
+    {% endfor %}
+</section>
+
+<section class="food-grid section compact">
+    {% for item in items %}
+        {% include "orders/partials/menu_card.html" %}
+    {% empty %}
+        <p>No food found for this category.</p>
+    {% endfor %}
+</section>
+{% endblock %}

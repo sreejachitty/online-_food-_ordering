@@ -1,0 +1,22 @@
+{% extends "orders/base.html" %}
+{% block title %}Checkout | Foodie{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <form class="auth-card" method="post">
+        {% csrf_token %}
+        <p class="script-title small">Delivery details</p>
+        <h1>Checkout</h1>
+        {{ form.as_p }}
+        <button class="button primary full" type="submit">Place Order - Rs {{ total }}</button>
+    </form>
+    <aside class="panel">
+        <h2>Order Summary</h2>
+        {% for row in cart_rows %}
+            <div class="order-row plain">
+                <span>{{ row.item.name }}</span>
+                <strong>Rs {{ row.subtotal }}</strong>
+            </div>
+        {% endfor %}
+    </aside>
+</section>
+{% endblock %}

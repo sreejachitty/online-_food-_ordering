@@ -1,0 +1,38 @@
+{% extends "orders/base.html" %}
+{% block title %}Cart | Foodie{% endblock %}
+{% block content %}
+<section class="page-title">
+    <p class="script-title small">Your cart</p>
+    <h1>Ready for checkout</h1>
+</section>
+
+<section class="panel narrow">
+    {% for row in cart_rows %}
+        <div class="cart-row">
+            <div>
+                <strong>{{ row.item.name }}</strong>
+                <p>{{ row.quantity }} x Rs {{ row.item.price }}</p>
+            </div>
+            <div class="cart-actions">
+                <strong>Rs {{ row.subtotal }}</strong>
+                <form method="post" action="{% url 'remove_from_cart' row.item.id %}">
+                    {% csrf_token %}
+                    <button class="text-danger" type="submit">Remove</button>
+                </form>
+            </div>
+        </div>
+    {% empty %}
+        <p class="muted">Your cart is empty.</p>
+    {% endfor %}
+    <div class="cart-total">
+        <span>Total</span>
+        <strong>Rs {{ total }}</strong>
+    </div>
+    <div class="hero-actions">
+        <a class="button ghost" href="{% url 'menu' %}">Add Food</a>
+        {% if cart_rows %}
+            <a class="button primary" href="{% url 'checkout' %}">Checkout</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

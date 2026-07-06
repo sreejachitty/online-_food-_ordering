@@ -1,0 +1,26 @@
+{% extends "orders/base.html" %}
+{% block title %}Order #{{ order.id }} | Foodie{% endblock %}
+{% block content %}
+<section class="page-title">
+    <p class="script-title small">Order placed</p>
+    <h1>Order #{{ order.id }}</h1>
+    <p class="muted">Status: {{ order.get_status_display }}</p>
+</section>
+
+<section class="panel narrow">
+    {% for item in order.items.all %}
+        <div class="cart-row">
+            <div>
+                <strong>{{ item.menu_item.name }}</strong>
+                <p>{{ item.quantity }} x Rs {{ item.price }}</p>
+            </div>
+            <strong>Rs {{ item.subtotal }}</strong>
+        </div>
+    {% endfor %}
+    <div class="cart-total">
+        <span>Total</span>
+        <strong>Rs {{ order.total }}</strong>
+    </div>
+    <p class="muted">{{ order.address }}</p>
+</section>
+{% endblock %}
